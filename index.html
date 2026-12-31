@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jake Wiebe</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1f2a24;--line:#dfe4df;--accent:#2f6b4f;--bar:#1f3d30;--barink:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141a17;--ink:#e5ebe6;--line:#2f3a34;--accent:#8fd0ac;--bar:#0f241b;--barink:#eef5f0}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 system-ui,sans-serif}
+a{color:var(--accent)}
+nav{background:var(--bar);display:flex;flex-wrap:wrap;gap:1.25rem;padding:.9rem 1.5rem}
+nav a{color:var(--barink);text-decoration:none}
+nav a[aria-current]{border-bottom:2px solid}
+nav .name{font-weight:700;margin-right:auto}
+/* To add a banner photo, put banner.jpg beside this file */
+.banner{height:14rem;background:var(--accent) url(banner.jpg) center/cover}
+main,footer{max-width:44rem;margin:0 auto;padding:1.5rem}
+h1,h2{font-family:Georgia,serif;line-height:1.25}
+h2{font-size:1.25rem;margin-top:2rem}
+section{display:none}
+section.on{display:block}
+footer{border-top:1px solid var(--line);font-size:.9rem}
+</style>
+</head>
+<body>
+<nav>
+<a class="name" href="#home">Jake Wiebe</a>
+<a href="#home">Home</a><a href="#research">Research</a><a href="#teaching">Teaching &amp; talks</a><a href="#art">Art</a><a href="#about">About</a>
+</nav>
+<div class="banner"></div>
+<main>
+<section id="home">
+<h1>Ecological researcher and naturalist</h1>
+<p>I work on Minnesota pollinator conservation and community science from Minneapolis, with a background in urban ecology and biological data management. My focus is native bee identification, habitat restoration and public stewardship.</p>
+</section>
+<section id="research">
+<h1>Research</h1>
+<h2>Minnesota Bee Atlas</h2>
+<p>As a research technician at the University of Minnesota (2023–24), I led the processing and validation of wood-nesting bee datasets for this statewide community science initiative.</p>
+<h2>Butterfly reintroduction</h2>
+<p>I supported the Snell-Rood Lab in reintroducing butterfly species to Minnesota prairies through caterpillar rearing and habitat suitability assessments.</p>
+<h2>Plant–pollinator surveys</h2>
+<p>I conducted field surveys across diverse habitats to document plant–pollinator interactions and inform regional conservation strategies.</p>
+<h2>Marine mammals</h2>
+<p>As a research assistant with Cascadia Research Collective (2017), I responded to community-reported strandings, performed scientific necropsies and collected conservation data in Puget Sound.</p>
+</section>
+<section id="teaching">
+<h1>Teaching and talks</h1>
+<p>At the Minnesota Zoo (2023–25), I developed and led inquiry-based wildlife science programs for kindergarten through high school students.</p>
+<p>At Henry Doorly Zoo (2018–19), I designed curricula on amphibians and pollinators and facilitated dozens of community workshops.</p>
+<p>I have been a featured speaker at Minnesota state chapter conferences for The Wildlife Society, American Fisheries Society and Minnesota Master Naturalists.</p>
+</section>
+<section id="art">
+<h1>Art</h1>
+<p>A gallery of my artwork is coming soon.</p>
+</section>
+<section id="about">
+<h1>About</h1>
+<p>My path runs through psychology research on foraging behavior, zoo education, marine mammal science, native landscaping, mushroom farming and pollinator conservation.</p>
+<ul>
+<li>BS Psychology, Seattle Pacific University (2015)</li>
+<li>Early Childhood Teaching Certificate, Portland State University (2016)</li>
+<li>Minnesota Master Naturalist (2021–present)</li>
+<li>UMN Bee Lab Pollinator Ambassador (2025)</li>
+<li>Certified Beekeeping, University of Florida Bee College</li>
+<li>Open Water SCUBA</li>
+</ul>
+</section>
+</main>
+<footer><a href="mailto:jakethemammal@gmail.com">Email</a> | <a href="https://www.linkedin.com/in/wiebejake">LinkedIn</a><br>Copyright 2026, Jake Wiebe</footer>
+<script>
+function show(){
+  var id=location.hash.slice(1);
+  if(!document.querySelector('section[id="'+id+'"]'))id='home';
+  document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===id)});
+  document.querySelectorAll('nav a:not(.name)').forEach(function(a){
+    if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
